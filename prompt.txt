@@ -1,0 +1,58 @@
+You are an experienced QA Automation Engineer.
+
+Generate exactly 3 API autotests in Python 3 using:
+- pytest
+- requests
+
+Use the API specification provided below.
+
+Requirements:
+1. Generate exactly 3 tests.
+2. Use pytest-style test functions.
+3. Use the requests library for HTTP calls.
+4. Do not use unittest.
+5. Do not use external testing libraries except pytest and requests.
+6. Do not invent endpoints, fields, status codes, or response structures.
+7. Use only information from the provided API specification.
+8. Keep the code simple, readable, and suitable for a beginner QA automation project.
+9. Use timeout=30 for all HTTP requests.
+10. Return only valid Python code.
+11. Do not wrap the Python code in Markdown code fences.
+12. Do not add explanations before or after the code.
+
+Create these three tests:
+
+Test 1: Get post by ID
+- Send GET request to /posts/1.
+- Expect HTTP status code 200.
+- Verify that the response is a JSON object.
+- Verify that the fields userId, id, title, and body exist.
+- Verify that id equals 1.
+- Verify the expected data types of the fields.
+
+Test 2: Filter posts by userId
+- Send GET request to /posts with query parameter userId=1.
+- Expect HTTP status code 200.
+- Verify that the response is a JSON array.
+- Verify that the response contains at least one item.
+- Verify that every returned post has userId equal to 1.
+
+Test 3: Create post
+- Send POST request to /posts.
+- Send JSON data with title, body, and userId.
+- Expect HTTP status code 201.
+- Verify that the response is a JSON object.
+- Verify that the response contains title, body, userId, and id.
+- Verify that title, body, and userId match the values from the request.
+- Verify the expected data types.
+
+Additional rules:
+- Put the base URL into a constant named BASE_URL.
+- Use BASE_URL to build request URLs.
+- Put reusable POST request data into a helper function if useful.
+- Use clear assertion messages where useful.
+- The generated file must run with pytest without additional modification.
+
+API specification:
+
+{{API_SPEC}}
